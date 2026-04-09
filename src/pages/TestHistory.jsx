@@ -8,8 +8,8 @@ export default function TestHistory() {
   const [filterStatus, setFilterStatus] = useState('All');
 
   useEffect(() => {
-    axios.get('https://cloudtest-backend.onrender.com/api/history')
-      .then(res => setHistory(res.data.history.reverse())) 
+    axios.get('https://cloudtest-backend.onrender.com/api/dashboard/summary')
+      .then(res => setHistory(res.data.history.reverse()))
       .catch(err => console.error(err));
   }, []);
 
@@ -37,7 +37,7 @@ export default function TestHistory() {
       <div className="flex gap-4 mb-8">
         <div className="glass-card card-elevated px-5 py-3 rounded-2xl flex items-center gap-3 hover:bg-white/5 transition-colors group cursor-pointer border-t border-white/10">
           <Filter size={18} className="text-sky-400 group-hover:scale-110 transition-transform" />
-          <select 
+          <select
             className="bg-transparent text-white outline-none cursor-pointer font-display tracking-widest uppercase text-sm font-semibold appearance-none pr-4"
             value={filterType} onChange={e => setFilterType(e.target.value)}
           >
@@ -49,7 +49,7 @@ export default function TestHistory() {
 
         <div className="glass-card card-elevated px-5 py-3 rounded-2xl flex items-center gap-3 hover:bg-white/5 transition-colors group cursor-pointer border-t border-white/10">
           <CheckCircle2 size={18} className="text-emerald-400 group-hover:scale-110 transition-transform" />
-          <select 
+          <select
             className="bg-transparent text-white outline-none cursor-pointer font-display tracking-widest uppercase text-sm font-semibold appearance-none pr-4"
             value={filterStatus} onChange={e => setFilterStatus(e.target.value)}
           >
@@ -77,7 +77,7 @@ export default function TestHistory() {
               <tr key={i} className={`border-b border-white/5 opacity-0 animate-fade-in hover:bg-sky-500/[0.03] transition-colors group ${i % 2 === 0 ? '' : 'bg-black/10'}`} style={{ animationDelay: `${(i % 15) * 60}ms` }}>
                 <td className="px-8 py-5 text-slate-400 font-mono text-xs">
                   <div className="flex items-center gap-3">
-                    <FileText size={16} className="text-slate-500 group-hover:text-sky-400 transition-colors"/>
+                    <FileText size={16} className="text-slate-500 group-hover:text-sky-400 transition-colors" />
                     <span className="text-slate-300">TX</span>-<span className="text-sky-300/70">{run.id.toString().padStart(6, '0')}</span>
                   </div>
                 </td>
@@ -100,7 +100,7 @@ export default function TestHistory() {
                   <span className="font-mono text-sm text-slate-300 bg-white/5 px-2 py-1 rounded-md border border-white/5">{run.executionTime}ms</span>
                 </td>
                 <td className="px-8 py-5 text-right text-slate-400 text-sm flex items-center justify-end gap-3 font-medium">
-                  <CalendarClock size={16} className="text-slate-500"/>
+                  <CalendarClock size={16} className="text-slate-500" />
                   {new Date(run.timestamp).toLocaleString(undefined, {
                     month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit'
                   })}
